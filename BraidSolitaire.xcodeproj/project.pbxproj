@@ -27,6 +27,9 @@
 		1A56D65D2CD3B8BD001C3428 /* ApiRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A56D65C2CD3B8BD001C3428 /* ApiRepository.swift */; };
 		1A56D6622CD3BC76001C3428 /* CardsRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A56D6612CD3BC76001C3428 /* CardsRepository.swift */; };
 		1A56D6642CD3CF24001C3428 /* Card.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A56D6632CD3CF24001C3428 /* Card.swift */; };
+		1A5DAA892CFDE9D200359D9A /* GameOverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A5DAA882CFDE9D200359D9A /* GameOverView.swift */; };
+		1A5DAA8B2CFE74ED00359D9A /* RoundButtonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A5DAA8A2CFE74ED00359D9A /* RoundButtonView.swift */; };
+		1A5DAA8F2D0082B500359D9A /* NotificationViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A5DAA8E2D0082B400359D9A /* NotificationViewModel.swift */; };
 		1A651DF12CD26381002B4213 /* BraidSolitaireApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A651DF02CD26381002B4213 /* BraidSolitaireApp.swift */; };
 		1A651DF32CD26381002B4213 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A651DF22CD26381002B4213 /* ContentView.swift */; };
 		1A651DF52CD26383002B4213 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1A651DF42CD26383002B4213 /* Assets.xcassets */; };
@@ -64,6 +67,9 @@
 		1A56D65C2CD3B8BD001C3428 /* ApiRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApiRepository.swift; sourceTree = "<group>"; };
 		1A56D6612CD3BC76001C3428 /* CardsRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardsRepository.swift; sourceTree = "<group>"; };
 		1A56D6632CD3CF24001C3428 /* Card.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Card.swift; sourceTree = "<group>"; };
+		1A5DAA882CFDE9D200359D9A /* GameOverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameOverView.swift; sourceTree = "<group>"; };
+		1A5DAA8A2CFE74ED00359D9A /* RoundButtonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoundButtonView.swift; sourceTree = "<group>"; };
+		1A5DAA8E2D0082B400359D9A /* NotificationViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationViewModel.swift; sourceTree = "<group>"; };
 		1A651DED2CD26381002B4213 /* BraidSolitaire.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BraidSolitaire.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		1A651DF02CD26381002B4213 /* BraidSolitaireApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BraidSolitaireApp.swift; sourceTree = "<group>"; };
 		1A651DF22CD26381002B4213 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -116,6 +122,7 @@
 			children = (
 				1A56D65A2CD3B881001C3428 /* GameViewModel.swift */,
 				1A47D8F52CE4FA1F000016DB /* ApiViewModel.swift */,
+				1A5DAA8E2D0082B400359D9A /* NotificationViewModel.swift */,
 			);
 			path = ViewModels;
 			sourceTree = "<group>";
@@ -136,6 +143,7 @@
 				1A76DFD02CFA0F16001F0270 /* ButtonView.swift */,
 				1A76DFD22CFA285C001F0270 /* BackgroundView.swift */,
 				1A76DFD42CFA6C8B001F0270 /* ModalWindowView.swift */,
+				1A5DAA8A2CFE74ED00359D9A /* RoundButtonView.swift */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -155,6 +163,7 @@
 				1A32A6EF2CED204700BC4CE7 /* DeckView.swift */,
 				1A32A6F12CED206200BC4CE7 /* ControlButtonsView.swift */,
 				1AB978202CF9B84800938B53 /* SplashScreenView.swift */,
+				1A5DAA882CFDE9D200359D9A /* GameOverView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -310,6 +319,7 @@
 				1A7D1ABD2CEF68BC003A0BF1 /* GameResults.swift in Sources */,
 				1A32A6E92CED1FE800BC4CE7 /* BraidView.swift in Sources */,
 				1A56D6622CD3BC76001C3428 /* CardsRepository.swift in Sources */,
+				1A5DAA8B2CFE74ED00359D9A /* RoundButtonView.swift in Sources */,
 				1A32A6F02CED204700BC4CE7 /* DeckView.swift in Sources */,
 				1A651DF12CD26381002B4213 /* BraidSolitaireApp.swift in Sources */,
 				1A56D6592CD3B856001C3428 /* MenuView.swift in Sources */,
@@ -317,7 +327,9 @@
 				1A32A6E32CECC9B900BC4CE7 /* EmptyCardView.swift in Sources */,
 				1A56D65D2CD3B8BD001C3428 /* ApiRepository.swift in Sources */,
 				1A6A1A3A2CEAA04E001E6B32 /* SlotCode.swift in Sources */,
+				1A5DAA8F2D0082B500359D9A /* NotificationViewModel.swift in Sources */,
 				1A32A6EE2CED202E00BC4CE7 /* HelpersView.swift in Sources */,
+				1A5DAA892CFDE9D200359D9A /* GameOverView.swift in Sources */,
 				1AB978212CF9B84800938B53 /* SplashScreenView.swift in Sources */,
 				1A56D6572CD3B816001C3428 /* BestScoresView.swift in Sources */,
 				1A47D8F22CE4EA9A000016DB /* Hit.swift in Sources */,
@@ -473,9 +485,12 @@
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = xyz.joanna.BraidSolitaire;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
 		};
@@ -502,9 +517,12 @@
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = xyz.joanna.BraidSolitaire;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
 		};

@@ -35,7 +35,9 @@ struct BraidView: View {
                         .onTapGesture {
                             if isLastCard {
                                 withAnimation(.easeInOut) {
-                                    print("id in the braid: \(gameViewModel.slots[SlotCode.braid.rawValue][(index)].id)")
+//                                    if gameViewModel.slots[SlotCode.braid.rawValue][(index)] != nil {
+//                                        print("id in the braid: \(gameViewModel.slots[SlotCode.braid.rawValue][(index)].id)")
+//                                    }
                                     dump(gameViewModel.slots[SlotCode.braid.rawValue])
                                     gameViewModel.slotTapped(slotNum: 14)
                             

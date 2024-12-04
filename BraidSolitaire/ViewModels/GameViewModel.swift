@@ -16,12 +16,14 @@ class GameViewModel: ObservableObject{
     @Published var isItOver = false
     @Published  var isRunning = false
     @Published  var isSheetPresented = false
+    @Published  var isActive = false
     @Published  var timePassed: TimeInterval = 0
     var redeals = 3
     private  var timer: Timer? = nil
-    var stats = [GameResults]()
+    @Published var stats = [GameResults]()
     var moves = 0
     var usersName: String = ""
+    @Published var cardsOpacity: Double = 1.0
     @Published var shuffledDeck : [Card] = []
     //////
     private var context: ModelContext
@@ -133,7 +135,7 @@ class GameViewModel: ObservableObject{
             
         }
     func startGamesTimer(){
-        isItOver  = true
+       // isItOver  = true
         startTimer()
     }
     func start(){
@@ -141,34 +143,39 @@ class GameViewModel: ObservableObject{
         storedTime = 0 // Reset stored time
         timePassed = 0
         moves = 0
-            //var slots = [[Card]]()
+        cardsOpacity = 1.0
+        //var slots = [[Card]]()
         usersName = ""
         redeals = 3
         slots = Array(repeating: [], count: 23)
         moveHistory.removeAll()
         //  startingRank = 5
         shuffleCardDeck()
-        for _ in 0...22{
-            // slots.append([Card]())
-            //slots.append([deck2[i]])
-            //adding cards to the Helpers slots
-            for i in slotCode.helpersFirst.rawValue...(slotCode.cornersFirst.rawValue - 1){
-                addCards(range: 0...0, list: &slots[i], listName: "helpers")
+        withAnimation(){
+         //   DispatchQueue.main.asyncAfter(deadline: .now() + 4) {
+            for o in 0...22{
+                DispatchQueue.main.asyncAfter(deadline: .now() + Double(o)) {
+                // slots.append([Card]())
+                //slots.append([deck2[i]])
+                //adding cards to the Helpers slots
+                for i in slotCode.helpersFirst.rawValue...(slotCode.cornersFirst.rawValue - 1){
+                    self.addCards(range: 0...0, list: &self.slots[i], listName: "helpers")
+                }
+                //adding cards to the corners slots
+                for i in slotCode.cornersFirst.rawValue...(slotCode.braid.rawValue - 1){
+                    self.addCards(range: 0...0, list: &self.slots[i], listName: "corners")
+                }
+                //adding to the braid slot
+                    self.addCards(range: 0...19, list: &self.slots[slotCode.braid.rawValue], listName: "braid")
+                //adding one card to the collection
+                    self.addCards(range: 0...0, list: &self.slots[slotCode.collectionsFirst.rawValue], listName: "collection")
+                    self.startingRank = self.slots[slotCode.collectionsFirst.rawValue].first!.rank
+                //adding cards to the deck
+                //     slots[slotCode.closedDeck.rawValue] = shuffledDeck
+                    self.addCards(range: 0...self.shuffledDeck.count, list: &self.slots[slotCode.closedDeck.rawValue], listName: "closed deck")
             }
-            //adding cards to the corners slots
-            for i in slotCode.cornersFirst.rawValue...(slotCode.braid.rawValue - 1){
-                addCards(range: 0...0, list: &slots[i], listName: "corners")
-            }
-            //adding to the braid slot
-            addCards(range: 0...19, list: &slots[slotCode.braid.rawValue], listName: "braid")
-            //adding one card to the collection
-            addCards(range: 0...0, list: &slots[slotCode.collectionsFirst.rawValue], listName: "collection")
-            startingRank = slots[slotCode.collectionsFirst.rawValue].first!.rank
-            //adding cards to the deck
-        //     slots[slotCode.closedDeck.rawValue] = shuffledDeck
-            addCards(range: 0...shuffledDeck.count, list: &slots[slotCode.closedDeck.rawValue], listName: "closed deck")
-            
         }
+    }
         dump(slots)
     }
     func shuffleCardDeck(){
@@ -230,8 +237,10 @@ class GameViewModel: ObservableObject{
     }
     func transferTheCard(from: Int, to: Int){
         // Animations
-        let card = slots[from].removeLast() //cant remove last element from an empty collection
-        slots[to].append(card)
+        if !slots[from].isEmpty {
+            let card = slots[from].removeLast() //cant remove last element from an empty collection
+            slots[to].append(card)
+        }
     }
     /// this is called if the card is not of starting rank\
     func findFirstEmptyCollectionSlot() -> Int{
@@ -386,15 +395,26 @@ class GameViewModel: ObservableObject{
             while(!isGameOver()){
                 //just tap everything like crazy, no need to do any calculations
                 for i in 0..<slotCode.collectionsFirst.rawValue { // if collections are last
-                    slotTapped(slotNum: i)
-                    // Telling that the game is over
-                    isItOver = true
-
+                    withAnimation(){
+                        slotTapped(slotNum: i)
+                        // Telling that the game is over
+                        //isItOver = true
+                    }
                     //calll animations function?
                     // save time
                 }
-                stopTimer()
-                isSheetPresented = true 
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                    self.isItOver = true
+                    self.stopTimer()
+                    self.cardsOpacity = 0.0
+                    //change deadline to be fitting to animation
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 4) {
+                        
+                        self.isSheetPresented = true
+                        self.isActive = true
+                        
+                    }
+                }
                 //put name ->\
                 // let name = usersName()
            
@@ -407,12 +427,21 @@ class GameViewModel: ObservableObject{
            addResults(result: newResult)
           print("function isGameOver, newResult: \(newResult)")
         isSheetPresented = false
+        isActive = false
     }
     
     func undoAll(){
         while(moveHistory.count > 0){
             unmove()
         }
+        stopTimer()
+        clearSavedGameState()
+        timePassed = 0
+        if isRunning == false{
+            startTimer()
+        }
+        moves = 0
+        cardsOpacity = 1.0
     }
     
     // Converts time to "MM:SS" format

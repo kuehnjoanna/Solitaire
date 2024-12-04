@@ -16,49 +16,54 @@ struct GameView: View {
     @State var errorMessage: String = ""
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) var dismiss
+    @State var isActive: Bool = false
     var body: some View {
-        HStack(alignment: .center) {
-            // Collections
-            CollectionsView( namespace: namespace).environmentObject(gameViewModel).environmentObject(viewModel)
+        ZStack {
+            HStack(alignment: .center, spacing: 4) {
+                // Collections
+                CollectionsView( namespace: namespace).environmentObject(gameViewModel).environmentObject(viewModel)
+                
+                // Braid
+                BraidView( namespace: namespace).environmentObject(gameViewModel)
+                // Corners
+                CornersView(namespace: namespace).environmentObject(gameViewModel).environmentObject(viewModel)
+                // Helpers
+                HelpersView(namespace: namespace).environmentObject(gameViewModel).environmentObject(viewModel)
+                // Open & Closed Decks with Control Buttons
+                DeckView(namespace: namespace).environmentObject(gameViewModel).environmentObject(viewModel)
             
-            // Braid
-            BraidView( namespace: namespace).environmentObject(gameViewModel)
-            // Corners
-            CornersView(namespace: namespace).environmentObject(gameViewModel).environmentObject(viewModel)
-            // Helpers
-            HelpersView(namespace: namespace).environmentObject(gameViewModel).environmentObject(viewModel)
-            // Open & Closed Decks with Control Buttons
-            DeckView(namespace: namespace).environmentObject(gameViewModel).environmentObject(viewModel)
         }
-        .sheet(isPresented: $gameViewModel.isSheetPresented){
-            VStack {
-                Text("What is your name?")
-                    .font(.title)
-                    .padding()
-                TextField("name", text: $name)
-                Text(errorMessage)
-                HStack{
-                Button(action: {
-                    if name.isEmpty{
-                        errorMessage = "Name can't be empty!"
-                    } else {
-                        gameViewModel.saveResult(name: name)
-                        dismiss() // Dismiss the sheet
-                    }
-                }) {
-                    Text("Save")
-                        .padding()
-                        .background(Color.red)
-                        .foregroundColor(.white)
-                        .cornerRadius(10)
-                }
-                    
-                    Button("close"){
-                        dismiss()
-                    }
-            }
-            }
-        }
+//        .sheet(isPresented: $gameViewModel.isSheetPresented){
+//            VStack {
+//                Text("What is your name?")
+//                    .font(.title)
+//                    .padding()
+//                TextField("name", text: $name)
+//                Text(errorMessage)
+//                HStack{
+//                    Button(action: {
+//                        if name.isEmpty{
+//                            errorMessage = "Name can't be empty!"
+//                        } else {
+//                            gameViewModel.saveResult(name: name)
+//                            //dismiss() // Dismiss the sheet
+//
+//                                gameViewModel.isSheetPresented = false
+//                        }
+//                    }) {
+//                        Text("Save")
+//                            .padding()
+//                            .background(Color.red)
+//                            .foregroundColor(.white)
+//                            .cornerRadius(10)
+//                    }
+//
+//                    Button("close"){
+//                        gameViewModel.isSheetPresented = false
+//                    }
+//                }
+//            }
+//        }
         .frame(maxWidth: .infinity)
         .padding(.top, 30)
         .background{
@@ -71,7 +76,16 @@ struct GameView: View {
         .onDisappear(){
             gameViewModel.stopTimer()
         }
- 
+            
+        //    if isActive {
+               if gameViewModel.isActive {
+                    GameOverView(isActive: $isActive, name: $name, title: "you won!", message: "moves: \(gameViewModel.moves), time: \(gameViewModel.timeString(from: (gameViewModel.timePassed)))", buttonTitle: "Save"){
+                        
+                            gameViewModel.saveResult(name: name)
+                   }
+              //  }
+            }
+    }
         }
         
 //    init(modelContext: ModelContext) {

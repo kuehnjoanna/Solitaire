@@ -15,10 +15,10 @@ var image: String
                         Image(image)
                             .resizable()
                             .aspectRatio(contentMode: .fill)
-                            .frame(width: 40, height: 60)
+                            .frame(width: 50, height: 70)
                             .clipShape(RoundedRectangle(cornerRadius: 10))
             )
-            .frame(width: 40, height: 60)    }
+            .frame(width: 50, height: 70)    }
 }
 
 #Preview {

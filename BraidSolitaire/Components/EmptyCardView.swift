@@ -26,7 +26,7 @@ struct EmptyCardView: View {
                                 .resizable()
                                 .aspectRatio(contentMode: .fill)
                                 .opacity(opacity)
-                                .frame(width: 40, height: 60)
+                                .frame(width: 50, height: 70)
                                 .clipShape(RoundedRectangle(cornerRadius: 10))
                         } placeholder: {
                             ProgressView()
@@ -38,12 +38,12 @@ struct EmptyCardView: View {
                             .resizable()
                             .aspectRatio(contentMode: .fill)
                             .opacity(opacity)
-                            .frame(width: 40, height: 60)
+                            .frame(width: 50, height: 70)
                             .clipShape(RoundedRectangle(cornerRadius: 10))
                     }
                 }
             )
-            .frame(width: 40, height: 60)
+            .frame(width: 50, height: 70)
     }
 }
 

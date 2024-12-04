@@ -11,21 +11,27 @@ struct ControlButtonsView: View {
     @EnvironmentObject    var gameViewModel: GameViewModel
     
     var body: some View {
-       HStack {
-         
-            Button("restart") {
-                dump(gameViewModel.start())
-            }
-            Button("deck") {
-                withAnimation(.bouncy) {
-                    // gameViewModel.initializeCards()
-                }
-            }
-            Button("undo") {
-               print(gameViewModel.moveHistory)
-               gameViewModel.unmove()
-               print(gameViewModel.moveHistory)
-            }
+        HStack(spacing: 10) {
+           RoundButtonView(action: {
+               withAnimation(){
+                   gameViewModel.undoAll()
+                   
+                   gameViewModel.isItOver = false
+               }
+           }, text: "arrow.clockwise")
+           
+           RoundButtonView(action: {
+               withAnimation(){
+                   gameViewModel.start()
+                   gameViewModel.isItOver = false
+               }
+           }, text: "plus.circle")
+           RoundButtonView(action: {
+               withAnimation(){
+                   gameViewModel.unmove()
+               }
+           }, text: "arrow.uturn.backward")
+
         }
     }
 }
