@@ -43,10 +43,13 @@ struct InstructionsView: View {
                 if let player {
                     CustomVideoPlayer(player: player)
                         .ignoresSafeArea()
-                        .onAppear { player.play() }
+                        .onAppear { 
+                            setupPlayer()
+                            player.play() }
                         .onDisappear { player.pause() }
                         .frame(width: UIScreen.main.bounds.width * 0.6, height: UIScreen.main.bounds.height
                                * 0.62)
+                        .clipShape(RoundedRectangle(cornerRadius: 35))
                         .tag(0)
                 }
               
@@ -60,6 +63,7 @@ struct InstructionsView: View {
             TabView(selection: $currentPage, content: {
                 ForEach(cardData) { items in
                     Text(items.details)
+                        .font(.system(size: 20, weight: .medium, design: .rounded))
                         .foregroundStyle(.white)
                         .tag(items.tag)
                     
@@ -116,6 +120,24 @@ struct InstructionsView: View {
             return minCircleSize + CGFloat(total - index - 1)
         }
     }
+    private func setupPlayer() {
+          // Initialize your player (use a local or remote video URL)
+          if player == nil {
+              if let url = Bundle.main.url(forResource: "example", withExtension: "mp4") {
+                  player = AVPlayer(url: url)
+              }
+          }
+
+          // Add observer to restart playback when it ends
+          NotificationCenter.default.addObserver(
+              forName: .AVPlayerItemDidPlayToEndTime,
+              object: player?.currentItem,
+              queue: .main
+          ) { _ in
+              player?.seek(to: .zero)
+              player?.play()
+          }
+      }
 }
 
 #Preview {

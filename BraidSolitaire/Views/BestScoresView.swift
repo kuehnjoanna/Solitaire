@@ -48,8 +48,11 @@ struct BestScoresView: View {
         } else {
         VStack(alignment: .center) {
             Text("Leaderboard")
-                .foregroundStyle(.white)
-                .font(.largeTitle)
+                .foregroundStyle(Color.black)
+                
+//.shadow(color: Color.white, radius: 2, x: 5, y: 5)
+            .shadow(color: .gray, radius: 5, x:-3, y: -3)
+                .font(.system(size: 50, weight: .medium, design: .rounded))
             if !gameViewModel.stats.isEmpty{
                 // dump(gameViewModel.stats)
                 
@@ -69,13 +72,19 @@ struct BestScoresView: View {
                                 sortedResults.count {
                                 HStack{
                                     Text("\(index + 1).")
-                                        .font(.largeTitle)
+                                        .font(.system(size: 30, weight: .medium, design: .rounded))
+                                        .shadow(color: .gray, radius: 5, x:-3, y: -3)
+
                                     VStack(alignment: .center, spacing: 10){
                                         // because this part is added later, we dont want to have an error in case name is empty
                                         
                                         HStack{
                                             Spacer()
                                             Text(sortedResults[index].name)
+                                                .font(.system(size: 25, weight: .medium, design: .rounded))
+                                            
+                                                .shadow(color: .gray, radius: 5, x:-3, y: -3)
+
                                             Spacer()
                                             Button{
                                                 isSheetPresented = true
@@ -86,6 +95,8 @@ struct BestScoresView: View {
                                                 
                                                 Image(systemName: "pencil")
                                                     .tint(Color("BraidGreenShadow"))
+                                                    .shadow(color: .gray, radius: 5, x:-3, y: -3)
+
                                             }
                                             Button{
                                                 withAnimation(.easeOut){
@@ -98,16 +109,20 @@ struct BestScoresView: View {
                                                 
                                                 Image(systemName: "trash.fill")
                                                     .tint(Color("BraidGreenShadow"))
+                                                    .shadow(color: .gray, radius: 5, x:-3, y: -3)
+
                                             }
                                     
                                         }
                                         
                                         HStack{
                                             Text(" Time: \(gameViewModel.timeString(from: sortedResults[index].time))")
+                                                .font(.system(size: 30, weight: .medium, design: .rounded))
                                             Spacer()
                                             Text("Moves: \(sortedResults[index].moves)")
+                                                .font(.system(size: 30, weight: .medium, design: .rounded))
                                         }
-                                        .padding(.horizontal, 80)
+                                        .padding(.horizontal, 20)
                                     }
                                 }
                                 //
@@ -163,7 +178,7 @@ struct BestScoresView: View {
                             .padding(.horizontal, 50)
                     )
                     .onChange(of: gameViewModel.stats){
-                        gameViewModel.fetchResults()
+                     //   gameViewModel.fetchResults()
                     }
                 
             } else{

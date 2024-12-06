@@ -14,7 +14,7 @@ struct ButtonView: View {
         VStack {
             
             Text(text)
-                .font(.title2)
+                .font(.system(size: 20, weight: .medium, design: .rounded))
                 .padding()
           //      .background(Color("BraidGreen"), in: RoundedRectangle(cornerRadius: 25))
                 .background(

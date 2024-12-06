@@ -121,7 +121,7 @@ class GameViewModel: ObservableObject{
     func updateResultsName(result: GameResults, newName: String){
         result.name = newName
         isSheetPresented = false
-        fetchResults()
+       // fetchResults()
     }
 /////////////
     //change this enum for the other one - delete it
@@ -455,6 +455,7 @@ class GameViewModel: ObservableObject{
     // Start timer
     func startTimer() {
         isRunning = true
+        timePassed += storedTime
         timer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { _ in
             self.timePassed += 1
          
