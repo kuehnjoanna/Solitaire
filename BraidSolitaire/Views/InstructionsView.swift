@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import AVKit
 struct DataModel: Identifiable {
     var id = UUID()
     var icon: String
@@ -16,56 +17,75 @@ struct DataModel: Identifiable {
 struct InstructionsView: View {
 
     let cardData = [
-    DataModel(icon: "paintbrush.fill", title: "Solitaire", details: "Braid Solitaire wird mit 104 Karten gespielt (2 Kartenspiele). 20 Karten werden als Reserve versetzt in Reihen von abwechselnd einer bzw. zwei Karten in der Mitte des Spielfelds ausgeteilt (Reserve). ", tag: 0),
-    DataModel(icon: "scribble", title: "Sketch", details: "Als nächstes werden 12 Spielstapel um die Reserve herum ausgelegt (je mit einer Karte belegt).", tag: 1),
-    DataModel(icon: "scribble", title: "Braid", details: " Die nächste Karte wird auf den ersten Ablagestapel platziert, sie dient als Startkarte, auf welche die 8 Sequenzen aufgebaut werden.", tag: 2),
-    DataModel(icon: "scribble", title: "Sketch", details: "Ziel des Spiels ist es, acht aufsteigende Sequenzen zu bilden (mit gleicher Farbe und gleichem Symbol)", tag: 3),
-    DataModel(icon: "square.and.pencil", title: "Tableau", details: "Es kann immer nur die oberste Karte des zugedeckten Stapels, der Reserve und der Spielstapel gespielt werden (Karten vom zugedeckten Stapel können bei Bedarf aufgedeckt werden).", tag: 4),
-    DataModel(icon: "paintpalette.fill", title: "Reserve", details: " Leere Spielstapel werden automatisch aufgefüllt. Karten von den Spielstapeln und der Reserve können nicht untereinander ausgetauscht werden.", tag: 5),
-    DataModel(icon: "sparkle", title: "Waste", details: "Während des Spiels können die Karten des zugedeckten Stapels (wenn aufgebraucht) zweimal neu gemischt werden.", tag: 6)]
+    DataModel(icon: "paintbrush.fill", title: "Solitaire", details: "Collect all cards in ascending order starting rank on left. ", tag: 0),
+    DataModel(icon: "scribble", title: "Sketch", details: "Braid is blocked by column next to it.", tag: 1),
+    DataModel(icon: "scribble", title: "Braid", details: "You can fill helpers from your deck.", tag: 2),
+    DataModel(icon: "scribble", title: "Braid", details: "You have 3 redeals.", tag: 3)]
     @State var currentPage = 0
     @State var previousPage = 0
     @State var width: CGFloat = 16
     @State var start = false
     @State var iconAnimation = false
     @State var navigateToHome = false
+    
     @State var animationGradient = false
+    @State private var player: AVPlayer? = {
+        if let bundle = Bundle.main.path(forResource: "Braid-Instructions", ofType: "mp4"){
+            return .init(url: URL(filePath: bundle))
+        }
+        return nil
+    }()
     
     var body: some View {
         VStack{
+        VStack{
+            ZStack{
+                if let player {
+                    CustomVideoPlayer(player: player)
+                        .ignoresSafeArea()
+                        .onAppear { player.play() }
+                        .onDisappear { player.pause() }
+                        .frame(width: UIScreen.main.bounds.width * 0.6, height: UIScreen.main.bounds.height
+                               * 0.62)
+                        .tag(0)
+                }
+              
+            }  .frame(width: UIScreen.main.bounds.width * 0.6, height: UIScreen.main.bounds.height
+                      * 0.62)
+            
+            .padding(.top, 4)
+            
+//Text("hkbdkfgbsjkd")
+            // tabview
             TabView(selection: $currentPage, content: {
                 ForEach(cardData) { items in
-                    CustomStepsCardView(vm: items)
+                    Text(items.details)
+                        .foregroundStyle(.white)
+                        .tag(items.tag)
+                    
                 }
             })
             .tabViewStyle(PageTabViewStyle(indexDisplayMode: .never))
             .onChange(of: currentPage){oldValue, newValue in
                 handlePageChange(from: oldValue, to: newValue)
             }
-            
+            //
             
             CustomStepsView(currentPage: $currentPage, numberOfCircles: cardData.count, circleSize: circleSize, width: $width)
             
-//            CustomSteps(isLastPage: .constant(currentPage == cardData.count - 1), start: $start, goBack: {
-//                withAnimation{
-//                    if currentPage > 0 {
-//                        currentPage -= 1
-//                    }
-//                }
-//            }, next: {
-//                withAnimation{
-//                    if currentPage < cardData.count - 1{
-//                        currentPage += 1
-//                    }else{
-//                        
-//                    }
-//                }      
-//            }
-            //)
-        }      
-        .background{
-            BackgroundView()
         }
+      //  .padding()
+        //   .frame(width: 350, height: 500)
+        .frame(width: UIScreen.main.bounds.width * 0.7, height: UIScreen.main.bounds.height * 0.8)
+        .background(//.gray, in: .rect(cornerRadius: 20))
+            ModalWindowView()
+        )
+    
+        //    .tag(vm.tag)
+    }  .frame(width: UIScreen.main.bounds.width, height: UIScreen.main.bounds.height)
+        .background{
+        BackgroundView()
+    }
     }
     
     func handlePageChange(from oldValue: Int, to newValue: Int){
@@ -121,7 +141,7 @@ struct CustomStepsView: View {
                 .offset(x: 4)
                 .foregroundStyle(Color("BraidGreen")), alignment: .leading
         )
-        .padding(.vertical)
+        .padding(.bottom, 10)
     }
 }
 
@@ -156,22 +176,22 @@ struct ContinueButton: View {
             }
     }
 }
-struct CustomSteps: View {
-    @Binding var isLastPage: Bool
-    @Binding var start: Bool
-    var goBack: () -> Void
-    var next: () -> Void
-    var body: some View {
-        HStack(spacing: start ? 10 : 0){
-            BackButton(show: $start, back: {goBack()})
-            ContinueButton(isLastPage: $isLastPage, start: { next()})
-        }
-        .clipShape(Capsule())
-        .padding(.horizontal, 5)
-      
-  
-    }
-}
+//struct CustomSteps: View {
+//    @Binding var isLastPage: Bool
+//    @Binding var start: Bool
+//    var goBack: () -> Void
+//    var next: () -> Void
+//    var body: some View {
+//        HStack(spacing: start ? 10 : 0){
+//            BackButton(show: $start, back: {goBack()})
+//            ContinueButton(isLastPage: $isLastPage, start: { next()})
+//        }
+//        .clipShape(Capsule())
+//        .padding(.horizontal, 5)
+//
+//
+//    }
+//}
 struct CustomStepsCardView: View {
     var vm: DataModel
     var body: some View {
@@ -199,4 +219,3 @@ struct CustomStepsCardView: View {
         .tag(vm.tag)
     }
 }
-

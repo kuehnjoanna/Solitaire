@@ -77,26 +77,29 @@ struct BestScoresView: View {
                                             Spacer()
                                             Text(sortedResults[index].name)
                                             Spacer()
-                                            Button("edit"){
+                                            Button{
                                                 isSheetPresented = true
                                                 currentResult = sortedResults[index]
                                                 gameViewModel.isSheetPresented = true
                                                 
-                                                //    if gameViewModel.isSheetPresented {
-                                                //                                                GameOverView(isActive: $isSheetPresented, name: $name, title: "What is your name?", message: "khjdabj", buttonTitle: "Save new Name"){
-                                                //                                                gameViewModel.updateResultsName(result: sortedResults[index], newName: name)
-                                                //                                                    gameViewModel.isSheetPresented = false
-                                                //                                                }
-                                                // }
+                                            } label: {
+                                                
+                                                Image(systemName: "pencil")
+                                                    .tint(Color("BraidGreenShadow"))
                                             }
-                                            Button("delete"){
+                                            Button{
                                                 withAnimation(.easeOut){
                                                     withAnimation(.bouncy){
                                                         gameViewModel.deleteResult(result: sortedResults[index])
                                                         gameViewModel.fetchResults()
                                                     }
                                                 }
+                                            } label: {
+                                                
+                                                Image(systemName: "trash.fill")
+                                                    .tint(Color("BraidGreenShadow"))
                                             }
+                                    
                                         }
                                         
                                         HStack{
@@ -152,6 +155,7 @@ struct BestScoresView: View {
                         .padding(.vertical, 10)
                         //
                     }
+                    .padding(.vertical, 10)  // i am making sure scroll view doesn't go outside model view
                     
                 }.padding(.horizontal, 80)
                     .background(
@@ -161,6 +165,7 @@ struct BestScoresView: View {
                     .onChange(of: gameViewModel.stats){
                         gameViewModel.fetchResults()
                     }
+                
             } else{
                 ///////ADJUST!
                 ContentUnavailableView(LocalizedStringKey("No Scores yet!"), systemImage: "play", description: Text("Play a game!"))

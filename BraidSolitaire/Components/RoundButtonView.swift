@@ -23,8 +23,8 @@ struct RoundButtonView: View {
                         
                         Circle()
                             .foregroundColor(.gray)
-                            .blur(radius: 4)
-                            .offset(x: -8, y: -8)
+                            .blur(radius: 2)
+                            .offset(x: -2, y: -2)
                         
                         Circle()
                             .fill(LinearGradient(gradient: Gradient(colors: [Color("BraidGreen"), Color("BraidGreen2")]), startPoint: .topLeading, endPoint: .bottomTrailing))
@@ -32,8 +32,8 @@ struct RoundButtonView: View {
                             .blur(radius: 2)
                     }
                         .clipShape(Circle())
-                        .shadow(color: Color.black, radius: 10, x: 5, y: 5)
-                        .shadow(color: .gray, radius: 5, x:-5, y: -5)
+                        .shadow(color: Color.black, radius: 2, x: 5, y: 5)
+                        .shadow(color: .gray, radius: 2, x:-3, y: -3)
                     
                 )
               

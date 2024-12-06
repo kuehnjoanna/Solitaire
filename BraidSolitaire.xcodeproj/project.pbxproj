@@ -30,6 +30,7 @@
 		1A5DAA892CFDE9D200359D9A /* GameOverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A5DAA882CFDE9D200359D9A /* GameOverView.swift */; };
 		1A5DAA8B2CFE74ED00359D9A /* RoundButtonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A5DAA8A2CFE74ED00359D9A /* RoundButtonView.swift */; };
 		1A5DAA8F2D0082B500359D9A /* NotificationViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A5DAA8E2D0082B400359D9A /* NotificationViewModel.swift */; };
+		1A64D0CA2D0342A3001C3507 /* VideoViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A64D0C92D0342A3001C3507 /* VideoViewModel.swift */; };
 		1A651DF12CD26381002B4213 /* BraidSolitaireApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A651DF02CD26381002B4213 /* BraidSolitaireApp.swift */; };
 		1A651DF32CD26381002B4213 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A651DF22CD26381002B4213 /* ContentView.swift */; };
 		1A651DF52CD26383002B4213 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1A651DF42CD26383002B4213 /* Assets.xcassets */; };
@@ -41,6 +42,8 @@
 		1A76DFD52CFA6C8B001F0270 /* ModalWindowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A76DFD42CFA6C8B001F0270 /* ModalWindowView.swift */; };
 		1A7D1ABD2CEF68BC003A0BF1 /* GameResults.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A7D1ABC2CEF68BC003A0BF1 /* GameResults.swift */; };
 		1A7D1ABF2CEFCB19003A0BF1 /* ModelContextProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A7D1ABE2CEFCB19003A0BF1 /* ModelContextProvider.swift */; };
+		1A80DD242D0339000034B37A /* CustomVideoPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A80DD232D0339000034B37A /* CustomVideoPlayer.swift */; };
+		1A80DD262D0339840034B37A /* Braid-Instructions.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 1A80DD252D0339840034B37A /* Braid-Instructions.mp4 */; };
 		1AAB2E4F2CF90B37006272BA /* Launch Screen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 1AAB2E4E2CF90B37006272BA /* Launch Screen.storyboard */; };
 		1AB9781F2CF9B78800938B53 /* Braid-4.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 1AB9781E2CF9B78800938B53 /* Braid-4.mp4 */; };
 		1AB978212CF9B84800938B53 /* SplashScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AB978202CF9B84800938B53 /* SplashScreenView.swift */; };
@@ -70,6 +73,7 @@
 		1A5DAA882CFDE9D200359D9A /* GameOverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameOverView.swift; sourceTree = "<group>"; };
 		1A5DAA8A2CFE74ED00359D9A /* RoundButtonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoundButtonView.swift; sourceTree = "<group>"; };
 		1A5DAA8E2D0082B400359D9A /* NotificationViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationViewModel.swift; sourceTree = "<group>"; };
+		1A64D0C92D0342A3001C3507 /* VideoViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoViewModel.swift; sourceTree = "<group>"; };
 		1A651DED2CD26381002B4213 /* BraidSolitaire.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BraidSolitaire.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		1A651DF02CD26381002B4213 /* BraidSolitaireApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BraidSolitaireApp.swift; sourceTree = "<group>"; };
 		1A651DF22CD26381002B4213 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -82,6 +86,8 @@
 		1A76DFD42CFA6C8B001F0270 /* ModalWindowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModalWindowView.swift; sourceTree = "<group>"; };
 		1A7D1ABC2CEF68BC003A0BF1 /* GameResults.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameResults.swift; sourceTree = "<group>"; };
 		1A7D1ABE2CEFCB19003A0BF1 /* ModelContextProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelContextProvider.swift; sourceTree = "<group>"; };
+		1A80DD232D0339000034B37A /* CustomVideoPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomVideoPlayer.swift; sourceTree = "<group>"; };
+		1A80DD252D0339840034B37A /* Braid-Instructions.mp4 */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Braid-Instructions.mp4"; sourceTree = "<group>"; };
 		1AAB2E4D2CF8C2EC006272BA /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		1AAB2E4E2CF90B37006272BA /* Launch Screen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = "Launch Screen.storyboard"; sourceTree = "<group>"; };
 		1AB9781E2CF9B78800938B53 /* Braid-4.mp4 */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Braid-4.mp4"; sourceTree = "<group>"; };
@@ -123,6 +129,7 @@
 				1A56D65A2CD3B881001C3428 /* GameViewModel.swift */,
 				1A47D8F52CE4FA1F000016DB /* ApiViewModel.swift */,
 				1A5DAA8E2D0082B400359D9A /* NotificationViewModel.swift */,
+				1A64D0C92D0342A3001C3507 /* VideoViewModel.swift */,
 			);
 			path = ViewModels;
 			sourceTree = "<group>";
@@ -144,6 +151,7 @@
 				1A76DFD22CFA285C001F0270 /* BackgroundView.swift */,
 				1A76DFD42CFA6C8B001F0270 /* ModalWindowView.swift */,
 				1A5DAA8A2CFE74ED00359D9A /* RoundButtonView.swift */,
+				1A80DD232D0339000034B37A /* CustomVideoPlayer.swift */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -183,6 +191,7 @@
 		1A651DE42CD26381002B4213 = {
 			isa = PBXGroup;
 			children = (
+				1A80DD252D0339840034B37A /* Braid-Instructions.mp4 */,
 				1AB9781E2CF9B78800938B53 /* Braid-4.mp4 */,
 				1A651DEF2CD26381002B4213 /* BraidSolitaire */,
 				1A651DEE2CD26381002B4213 /* Products */,
@@ -290,6 +299,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1A80DD262D0339840034B37A /* Braid-Instructions.mp4 in Resources */,
 				1AB9781F2CF9B78800938B53 /* Braid-4.mp4 in Resources */,
 				1AAB2E4F2CF90B37006272BA /* Launch Screen.storyboard in Resources */,
 				1A651DF82CD26383002B4213 /* Preview Assets.xcassets in Resources */,
@@ -319,8 +329,10 @@
 				1A7D1ABD2CEF68BC003A0BF1 /* GameResults.swift in Sources */,
 				1A32A6E92CED1FE800BC4CE7 /* BraidView.swift in Sources */,
 				1A56D6622CD3BC76001C3428 /* CardsRepository.swift in Sources */,
+				1A80DD242D0339000034B37A /* CustomVideoPlayer.swift in Sources */,
 				1A5DAA8B2CFE74ED00359D9A /* RoundButtonView.swift in Sources */,
 				1A32A6F02CED204700BC4CE7 /* DeckView.swift in Sources */,
+				1A64D0CA2D0342A3001C3507 /* VideoViewModel.swift in Sources */,
 				1A651DF12CD26381002B4213 /* BraidSolitaireApp.swift in Sources */,
 				1A56D6592CD3B856001C3428 /* MenuView.swift in Sources */,
 				1A32A6EB2CED1FFC00BC4CE7 /* CornersView.swift in Sources */,

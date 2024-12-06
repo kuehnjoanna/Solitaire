@@ -11,7 +11,7 @@ enum NotifcationError: Error {
     case permissionDenied
 }
 class NotificationViewModel: ObservableObject {
-    @Published var authorized: Bool = false
+  //  @Published var authorized: Bool = false
     @Published var dailyReminder = false {
         willSet {
             if newValue != dailyReminder {
@@ -125,13 +125,13 @@ class NotificationViewModel: ObservableObject {
         
     }
     //request notifications - go in ui
-    func requestNotificationsAuthorisation() {
-        UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]){ success, _ in
-            if success {
-                self.authorized = true
-            } else {
-                self.authorized = false
-            }
-        }
-    }
+//    func requestNotificationsAuthorisation() {
+//        UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]){ success, _ in
+//            if success {
+//                self.authorized = true
+//            } else {
+//                self.authorized = false
+//            }
+//        }
+//    }
 }

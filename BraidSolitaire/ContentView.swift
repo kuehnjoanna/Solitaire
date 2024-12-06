@@ -36,7 +36,7 @@ struct ContentView: View {
             DispatchQueue.main.asyncAfter(deadline: .now() + 3){
                 withAnimation(.easeInOut(duration: 1)){
                     self.showSplash = false
-                    notificationModel.requestNotificationsAuthorisation()
+                  // notificationModel.requestNotificationsAuthorisation()
                 }
             }
             
