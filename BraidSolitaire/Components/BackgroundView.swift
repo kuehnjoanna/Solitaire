@@ -16,7 +16,7 @@ struct BackgroundView: View {
             .edgesIgnoringSafeArea(.all)
             .hueRotation(.degrees(animationGradient ? 20 : 0))
             .onAppear{
-                withAnimation(.easeInOut(duration: 8).repeatForever(autoreverses: true)){
+                withAnimation(.easeInOut(duration: 4).repeatForever(autoreverses: true)){
                     animationGradient.toggle()
                 }
             }
@@ -63,11 +63,28 @@ struct BackgroundView: View {
                 Circle()
                     .fill(.green)
                     .padding(100)
-                    .blur(radius: 110)
+                    .blur(radius: 150)
                 //moving top
                     .offset(x: -size.width / 1.8, y: size.height / 5)
                     .offset(x: animationGradient ? 10 : 270)
-                    .offset(y: animationGradient ? -140 : 140)
+                    .offset(y: animationGradient ? -140 : 1440)
+                Circle()
+                    .fill(.green)
+                    .padding(100)
+                    .blur(radius: 150)
+                //moving top
+                    .offset(x: -size.width / 1.8, y: size.height / 5)
+                    .offset(x: animationGradient ? 0 : 670)
+                    .offset(y: animationGradient ? 14 : -180)
+                
+                Circle()
+                    .fill(.braidGreen2)
+                    .padding(100)
+                    .blur(radius: 110)
+                //moving top
+                    .offset(x: -size.width / 1.8, y: size.height / 5)
+                    .offset(x: animationGradient ? 0 : 1070)
+                    .offset(y: animationGradient ? -14 : 340)
             }
     }
     }
