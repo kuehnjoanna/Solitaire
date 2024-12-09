@@ -28,8 +28,8 @@ struct BestScoresView: View {
                 VStack{
                 GameOverView(isActive: $isSheetPresented, name: $name, title: "Update your name", message: "Write new name below", buttonTitle: "Save new Name"){
                     if currentResult != nil {
-                        gameViewModel.updateResultsName(result: currentResult!, newName: name)
                         withAnimation(.easeOut){
+                            gameViewModel.updateResultsName(result: currentResult!, newName: name)
                             isSheetPresented = false
                             gameViewModel.isSheetPresented = false
                         }
@@ -102,7 +102,7 @@ struct BestScoresView: View {
                                                 withAnimation(.easeOut){
                                                     withAnimation(.bouncy){
                                                         gameViewModel.deleteResult(result: sortedResults[index])
-                                                        gameViewModel.fetchResults()
+                                                        //gameViewModel.fetchResults()
                                                     }
                                                 }
                                             } label: {
@@ -125,40 +125,6 @@ struct BestScoresView: View {
                                         .padding(.horizontal, 20)
                                     }
                                 }
-                                //
-                                //                            .alert("What is your name?", isPresented: $gameViewModel.isSheetPresented){
-                                //                                VStack {
-                                //                                    GameOverView(isActive: $isSheetPresented, name: $name, title: "What is your name?", message: "khjdabj", buttonTitle: "Save new Name"){
-                                //                                        gameViewModel.updateResultsName(result: sortedResults[index], newName: name)
-                                //                                    }
-                                //////                                    Text("What is your name?")
-                                //////                                        .font(.title)
-                                //////                                        .padding()
-                                ////                                    TextField("name", text: $name)
-                                ////                                   // Text(errorMessage)
-                                ////                                    HStack{
-                                ////                                    Button(action: {
-                                ////                                        if name.isEmpty{
-                                ////                                     //       errorMessage = "Name can't be empty!"
-                                ////                                        } else {
-                                ////                                            gameViewModel.updateResultsName(result: sortedResults[index], newName: name)
-                                ////                                         //
-                                ////
-                                ////                                        }
-                                ////                                    }) {
-                                ////                                        Text("Save")
-                                ////                                            .padding()
-                                ////                                            .background(Color.red)
-                                ////                                            .foregroundColor(.white)
-                                ////                                            .cornerRadius(10)
-                                ////                                    }
-                                ////
-                                ////                                        Button("close"){
-                                ////                                            dismiss()
-                                ////                                        }
-                                ////                                }
-                                //                                }
-                                //                            }
                                 Rectangle()
                                     .frame(width: 600, height: 1)
                                     .foregroundColor(Color.black)
@@ -177,9 +143,9 @@ struct BestScoresView: View {
                         ModalWindowView()
                             .padding(.horizontal, 50)
                     )
-                    .onChange(of: gameViewModel.stats){
-                     //   gameViewModel.fetchResults()
-                    }
+//                    .onChange(of: gameViewModel.stats){
+//                     //   gameViewModel.fetchResults()
+//                    }
                 
             } else{
                 ///////ADJUST!
@@ -201,7 +167,7 @@ struct BestScoresView: View {
             BackgroundView()
         }
         .onAppear(){
-            gameViewModel.fetchResults()
+           // gameViewModel.fetchResults()
         }
     }
         
