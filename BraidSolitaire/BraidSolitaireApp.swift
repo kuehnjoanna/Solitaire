@@ -24,12 +24,12 @@ struct BraidSolitaireApp: App {
         .onChange(of: scenePhase) { newPhase in
             switch newPhase {
             case .background, .inactive:
-                if gameViewModel.isItOver {
+               if !gameViewModel.isItOver {
                     gameViewModel.saveGameState()
                     print("inactive \(gameViewModel.timePassed)")
                 }
             case .active:
-                if !gameViewModel.isItOver {
+                if gameViewModel.isItOver {
                     gameViewModel.clearSavedGameState()
                     print("active \(gameViewModel.timePassed)")
                 }

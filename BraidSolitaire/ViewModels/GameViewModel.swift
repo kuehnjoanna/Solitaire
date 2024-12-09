@@ -21,7 +21,7 @@ class GameViewModel: ObservableObject{
     var redeals = 3
     private  var timer: Timer? = nil
     @Published var stats = [GameResults]()
-    var moves = 0
+    @Published var moves = 0
     var usersName: String = ""
     @Published var cardsOpacity: Double = 1.0
     @Published var shuffledDeck : [Card] = []
@@ -32,7 +32,7 @@ class GameViewModel: ObservableObject{
        
         self.context = context
         fetchResults()
-        start()
+        //start()
         
         if gameInProgress {
             restoreGameState()
@@ -56,6 +56,8 @@ class GameViewModel: ObservableObject{
     private var savedRedeals: Int = 3
     @AppStorage("gameInProgress") 
     private var gameInProgress: Bool = false
+    @AppStorage("savedRank")
+    private var savedRank: Int = 5
 
     
     func saveGameState() {
@@ -67,6 +69,7 @@ class GameViewModel: ObservableObject{
             savedSlots = try JSONEncoder().encode(slots)
             savedShuffledDeck = try JSONEncoder().encode(shuffledDeck)
             savedRedeals = redeals
+            savedRank = startingRank
         } catch {
             print("Error saving game state: \(error)")
         }
@@ -80,6 +83,7 @@ class GameViewModel: ObservableObject{
             slots = try JSONDecoder().decode([[Card]].self, from: savedSlots ?? Data())
             shuffledDeck = try JSONDecoder().decode([Card].self, from: savedShuffledDeck ?? Data())
             redeals = savedRedeals
+            startingRank = savedRank
         } catch {
             print("Error restoring game state: \(error)")
             start() // Start a new game if restore fails
@@ -153,8 +157,8 @@ class GameViewModel: ObservableObject{
         shuffleCardDeck()
         withAnimation(){
          //   DispatchQueue.main.asyncAfter(deadline: .now() + 4) {
-            for o in 0...22{
-                DispatchQueue.main.asyncAfter(deadline: .now() + Double(o)) {
+         //   for o in 0...22{
+                DispatchQueue.main.asyncAfter(deadline: .now() + Double()) {
                 // slots.append([Card]())
                 //slots.append([deck2[i]])
                 //adding cards to the Helpers slots
@@ -174,7 +178,7 @@ class GameViewModel: ObservableObject{
                 //     slots[slotCode.closedDeck.rawValue] = shuffledDeck
                     self.addCards(range: 0...self.shuffledDeck.count, list: &self.slots[slotCode.closedDeck.rawValue], listName: "closed deck")
             }
-        }
+       // }
     }
         dump(slots)
     }
@@ -185,7 +189,7 @@ class GameViewModel: ObservableObject{
     func addCards(range: ClosedRange<Int>, list: inout [Card], listName: String){
         for _ in range{
             guard let cardFromDeck = shuffledDeck.last else {
-                return print("deck is empty!")
+                return print("deck \(listName) is empty!")
             }
             shuffledDeck.removeAll{ $0 == cardFromDeck }
             list.append(cardFromDeck)
@@ -196,6 +200,9 @@ class GameViewModel: ObservableObject{
     func move(from source: Int, to target: Int){
         moveHistory.append(source*100 + target)
         transferTheCard(from: source, to: target)
+        
+        moves = moves + 1
+        print("moves: \(moves)")
         // if a corner cell is emptied, we need to automatically replace it from braid
         if NSRange(location: slotCode.cornersFirst.rawValue, length: 4).contains(source) {
             // yep... our suspician was correct, it WAS a corner cell. Now it's empty...
@@ -352,14 +359,13 @@ class GameViewModel: ObservableObject{
             if let emptyCorner = findFirstEmptySlot(starting: slotCode.cornersFirst.rawValue, count: 4){
             
                     move(from: slotNum, to: emptyCorner)
-                
+                    
                 return
             }
             
         }
         
         // I think that's it
-        moves = moves + 1
         print("function slot tapped, moves: \(moves)")
         return
     }
@@ -455,7 +461,7 @@ class GameViewModel: ObservableObject{
     // Start timer
     func startTimer() {
         isRunning = true
-        timePassed += storedTime
+        timePassed = storedTime
         timer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { _ in
             self.timePassed += 1
          
