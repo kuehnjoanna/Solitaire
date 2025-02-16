@@ -22,7 +22,6 @@ struct GameView: View {
             HStack(alignment: .center, spacing: 4) {
                 // Collections
                 CollectionsView( namespace: namespace).environmentObject(gameViewModel).environmentObject(viewModel)
-                
                 // Braid
                 BraidView( namespace: namespace).environmentObject(gameViewModel)
                 // Corners
@@ -33,37 +32,6 @@ struct GameView: View {
                 DeckView(namespace: namespace).environmentObject(gameViewModel).environmentObject(viewModel)
             
         }
-//        .sheet(isPresented: $gameViewModel.isSheetPresented){
-//            VStack {
-//                Text("What is your name?")
-//                    .font(.title)
-//                    .padding()
-//                TextField("name", text: $name)
-//                Text(errorMessage)
-//                HStack{
-//                    Button(action: {
-//                        if name.isEmpty{
-//                            errorMessage = "Name can't be empty!"
-//                        } else {
-//                            gameViewModel.saveResult(name: name)
-//                            //dismiss() // Dismiss the sheet
-//
-//                                gameViewModel.isSheetPresented = false
-//                        }
-//                    }) {
-//                        Text("Save")
-//                            .padding()
-//                            .background(Color.red)
-//                            .foregroundColor(.white)
-//                            .cornerRadius(10)
-//                    }
-//
-//                    Button("close"){
-//                        gameViewModel.isSheetPresented = false
-//                    }
-//                }
-//            }
-//        }
         .frame(maxWidth: .infinity)
         .padding(.top, 30)
         .background{
@@ -79,11 +47,52 @@ struct GameView: View {
             
         //    if isActive {
                if gameViewModel.isActive {
-                    GameOverView(isActive: $isActive, name: $name, title: "you won!", message: "moves: \(gameViewModel.moves), time: \(gameViewModel.timeString(from: (gameViewModel.timePassed)))", buttonTitle: "Save"){
-                        
+                   
+                   // new , better button ?
+                   Button(action: {
+                       withAnimation(){
+                           gameViewModel.start()
+                           gameViewModel.isItOver = false
+                           gameViewModel.isActive = false
+                       }
+                   }, label: {
+                       
+                       Image(systemName: "text")
+                           .font(.caption)
+                           .padding()
+                     //      .background(Color("BraidGreen"), in: RoundedRectangle(cornerRadius: 25))
+                           .background(
+                               ZStack{
+                                   Color.black
+                                   
+                                   Circle()
+                                       .foregroundColor(.gray)
+                                       .blur(radius: 2)
+                                       .offset(x: -2, y: -2)
+                                   
+                                   Circle()
+                                       .fill(LinearGradient(gradient: Gradient(colors: [Color("BraidGreen"), Color("BraidGreen2")]), startPoint: .topLeading, endPoint: .bottomTrailing))
+                                       .padding(2)
+                                       .blur(radius: 2)
+                               }
+                                   .clipShape(Circle())
+                                   .shadow(color: Color.black, radius: 2, x: 5, y: 5)
+                                   .shadow(color: .gray, radius: 2, x:-3, y: -3)
+                               
+                           )
+                         
+                   })
+                   .tint(.white)
+                   
+                   
+                   GameOverView( name: $name, title: "you won!", message: "moves: \(gameViewModel.moves), time: \(gameViewModel.timeString(from: (gameViewModel.timePassed)))", buttonTitle: "Save"){
+                       gameViewModel.stopTimer()
                             gameViewModel.saveResult(name: name)
+                           gameViewModel.start()
+                           gameViewModel.isItOver = false
+                           gameViewModel.startGamesTimer()
                    }
-              //  }
+                
             }
     }
         }

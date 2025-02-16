@@ -25,33 +25,18 @@ struct BestScoresView: View {
         
         if isSheetPresented {
             if gameViewModel.isSheetPresented {
-                VStack{
-                GameOverView(isActive: $isSheetPresented, name: $name, title: "Update your name", message: "Write new name below", buttonTitle: "Save new Name"){
-                    if currentResult != nil {
-                        withAnimation(.easeOut){
-                            gameViewModel.updateResultsName(result: currentResult!, newName: name)
-                            isSheetPresented = false
-                            gameViewModel.isSheetPresented = false
-                        }
-                        }
-                }
-            }
-                .background{
-                BackgroundView()
+     
             }
 //                .onDisappear(){
 //                    isSheetPresented = false
 //                    gameViewModel.isSheetPresented = false
 //                }
             
-        }
+        
         } else {
         VStack(alignment: .center) {
-            Text("Leaderboard")
-                .foregroundStyle(Color.black)
-                
-//.shadow(color: Color.white, radius: 2, x: 5, y: 5)
-            .shadow(color: .gray, radius: 5, x:-3, y: -3)
+            Text("Best Scores")
+                .foregroundStyle(Color.gray)
                 .font(.system(size: 50, weight: .medium, design: .rounded))
             if !gameViewModel.stats.isEmpty{
                 // dump(gameViewModel.stats)
@@ -73,7 +58,8 @@ struct BestScoresView: View {
                                 HStack{
                                     Text("\(index + 1).")
                                         .font(.system(size: 30, weight: .medium, design: .rounded))
-                                        .shadow(color: .gray, radius: 5, x:-3, y: -3)
+                                     //   .shadow(color: .gray, radius: 5, x:-3, y: -3)
+                                        .foregroundStyle(.gray)
 
                                     VStack(alignment: .center, spacing: 10){
                                         // because this part is added later, we dont want to have an error in case name is empty
@@ -82,45 +68,19 @@ struct BestScoresView: View {
                                             Spacer()
                                             Text(sortedResults[index].name)
                                                 .font(.system(size: 25, weight: .medium, design: .rounded))
-                                            
-                                                .shadow(color: .gray, radius: 5, x:-3, y: -3)
+                                                .foregroundStyle(.gray)
 
                                             Spacer()
-                                            Button{
-                                                isSheetPresented = true
-                                                currentResult = sortedResults[index]
-                                                gameViewModel.isSheetPresented = true
-                                                
-                                            } label: {
-                                                
-                                                Image(systemName: "pencil")
-                                                    .tint(Color("BraidGreenShadow"))
-                                                    .shadow(color: .gray, radius: 5, x:-3, y: -3)
-
-                                            }
-                                            Button{
-                                                withAnimation(.easeOut){
-                                                    withAnimation(.bouncy){
-                                                        gameViewModel.deleteResult(result: sortedResults[index])
-                                                        //gameViewModel.fetchResults()
-                                                    }
-                                                }
-                                            } label: {
-                                                
-                                                Image(systemName: "trash.fill")
-                                                    .tint(Color("BraidGreenShadow"))
-                                                    .shadow(color: .gray, radius: 5, x:-3, y: -3)
-
-                                            }
-                                    
                                         }
                                         
                                         HStack{
                                             Text(" Time: \(gameViewModel.timeString(from: sortedResults[index].time))")
                                                 .font(.system(size: 30, weight: .medium, design: .rounded))
+                                                .foregroundStyle(.gray)
                                             Spacer()
                                             Text("Moves: \(sortedResults[index].moves)")
                                                 .font(.system(size: 30, weight: .medium, design: .rounded))
+                                                .foregroundStyle(.gray)
                                         }
                                         .padding(.horizontal, 20)
                                     }
@@ -143,31 +103,19 @@ struct BestScoresView: View {
                         ModalWindowView()
                             .padding(.horizontal, 50)
                     )
-//                    .onChange(of: gameViewModel.stats){
-//                     //   gameViewModel.fetchResults()
-//                    }
                 
             } else{
                 ///////ADJUST!
                 ContentUnavailableView(LocalizedStringKey("No Scores yet!"), systemImage: "play", description: Text("Play a game!"))
                     .foregroundStyle(Color.white)
             }
-            //            if isSheetPresented {
-            //            if gameViewModel.isSheetPresented {
-            //                GameOverView(isActive: $isSheetPresented, name: $name, title: "Update your name", message: "Write new name below", buttonTitle: "Save new Name"){
-            //                    if currentResult != nil {
-            //                        gameViewModel.updateResultsName(result: currentResult!, newName: name)
-            //                    }
-            //                }
-            //            }
-            //        }
             
         }
         .background{
             BackgroundView()
         }
         .onAppear(){
-           // gameViewModel.fetchResults()
+            gameViewModel.fetchResults()
         }
     }
         

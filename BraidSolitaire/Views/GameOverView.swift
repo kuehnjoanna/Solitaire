@@ -8,10 +8,10 @@
 import SwiftUI
 
 struct GameOverView: View {
-    @Binding var isActive: Bool
+  //  @Binding var isActive: Bool
     
     @Binding var name: String
-    @State var errorMessage: String = ""
+//    @State var errorMessage: String = ""
     let title: String
     let message: String
     let buttonTitle: String
@@ -30,31 +30,17 @@ struct GameOverView: View {
                     .bold()
                     .padding()
                 
-                Text(message)
-                    .font(.body)
+            //    Text(message)
+              //      .font(.body)
                 
                 VStack {
-                    Text("What is your name?")
+                    Text(message)
                         .font(.title)
                         .padding()
-                    TextField("name", text: $name)
-                        .padding(.horizontal, 60)
-                        .padding(.vertical, 10)
-                        .background(){
-                            ModalWindowView()
-                                //.padding()
-                        }
-                    Text(errorMessage)
-                        .font(.subheadline)
-                        .foregroundStyle(.red)
                 }
                 
                 Button{
-                    if name.isEmpty{
-                        errorMessage = "Name can't be empty!"
-                    } else {
                         action()
-                    }
                 } label: {
                   ButtonView(text: "Save Result")
                         
@@ -102,11 +88,18 @@ struct GameOverView: View {
     func close() {
         withAnimation(.spring){
             offset = 1000
-            isActive = false
+         //   isActive = false
         }
     }
 }
 
 #Preview {
-    GameOverView(isActive: .constant(true), name: .constant("sdkjnas"), errorMessage: "ndjskf", title: "jshadbj", message: "ndsjkfn", buttonTitle: "kdjsf", action: {})
+    GameOverView(
+      //  isActive: .constant(true),
+        name: .constant("sdkjnas"),
+   //     errorMessage: "Good job!",
+        title: "Game Over",
+        message: "You won",
+        buttonTitle: "kdjsf",
+        action: {})
 }

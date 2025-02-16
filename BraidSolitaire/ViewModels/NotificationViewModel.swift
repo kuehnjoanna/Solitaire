@@ -22,15 +22,6 @@ class NotificationViewModel: ObservableObject {
                 }
             }
         }
-//        didSet {
-//            if oldValue != dailyReminder {
-//                if dailyReminder {
-//                    activateDailyReminder()
-//                } else {
-//                    deactivateDailyReminder()
-//                }
-//            }
-//        }
     }
     private let testNotificationIdentifier = "test_notification"
     private let dailyReminderIdentifier = "daily_reminder"

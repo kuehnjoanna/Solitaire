@@ -30,7 +30,6 @@
 		1A5DAA892CFDE9D200359D9A /* GameOverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A5DAA882CFDE9D200359D9A /* GameOverView.swift */; };
 		1A5DAA8B2CFE74ED00359D9A /* RoundButtonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A5DAA8A2CFE74ED00359D9A /* RoundButtonView.swift */; };
 		1A5DAA8F2D0082B500359D9A /* NotificationViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A5DAA8E2D0082B400359D9A /* NotificationViewModel.swift */; };
-		1A64D0CA2D0342A3001C3507 /* VideoViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A64D0C92D0342A3001C3507 /* VideoViewModel.swift */; };
 		1A651DF12CD26381002B4213 /* BraidSolitaireApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A651DF02CD26381002B4213 /* BraidSolitaireApp.swift */; };
 		1A651DF32CD26381002B4213 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A651DF22CD26381002B4213 /* ContentView.swift */; };
 		1A651DF52CD26383002B4213 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1A651DF42CD26383002B4213 /* Assets.xcassets */; };
@@ -73,7 +72,6 @@
 		1A5DAA882CFDE9D200359D9A /* GameOverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameOverView.swift; sourceTree = "<group>"; };
 		1A5DAA8A2CFE74ED00359D9A /* RoundButtonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoundButtonView.swift; sourceTree = "<group>"; };
 		1A5DAA8E2D0082B400359D9A /* NotificationViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationViewModel.swift; sourceTree = "<group>"; };
-		1A64D0C92D0342A3001C3507 /* VideoViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoViewModel.swift; sourceTree = "<group>"; };
 		1A651DED2CD26381002B4213 /* BraidSolitaire.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BraidSolitaire.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		1A651DF02CD26381002B4213 /* BraidSolitaireApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BraidSolitaireApp.swift; sourceTree = "<group>"; };
 		1A651DF22CD26381002B4213 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -129,7 +127,6 @@
 				1A56D65A2CD3B881001C3428 /* GameViewModel.swift */,
 				1A47D8F52CE4FA1F000016DB /* ApiViewModel.swift */,
 				1A5DAA8E2D0082B400359D9A /* NotificationViewModel.swift */,
-				1A64D0C92D0342A3001C3507 /* VideoViewModel.swift */,
 			);
 			path = ViewModels;
 			sourceTree = "<group>";
@@ -160,7 +157,6 @@
 			isa = PBXGroup;
 			children = (
 				1A56D6582CD3B856001C3428 /* MenuView.swift */,
-				1A76DFCF2CF9D812001F0270 /* Menu */,
 				1A56D6562CD3B816001C3428 /* BestScoresView.swift */,
 				1A6A1A352CE93420001E6B32 /* InstructionsView.swift */,
 				1A32A6E62CED1FC400BC4CE7 /* CollectionsView.swift */,
@@ -232,13 +228,6 @@
 				1A651DF72CD26383002B4213 /* Preview Assets.xcassets */,
 			);
 			path = "Preview Content";
-			sourceTree = "<group>";
-		};
-		1A76DFCF2CF9D812001F0270 /* Menu */ = {
-			isa = PBXGroup;
-			children = (
-			);
-			path = Menu;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -332,7 +321,6 @@
 				1A80DD242D0339000034B37A /* CustomVideoPlayer.swift in Sources */,
 				1A5DAA8B2CFE74ED00359D9A /* RoundButtonView.swift in Sources */,
 				1A32A6F02CED204700BC4CE7 /* DeckView.swift in Sources */,
-				1A64D0CA2D0342A3001C3507 /* VideoViewModel.swift in Sources */,
 				1A651DF12CD26381002B4213 /* BraidSolitaireApp.swift in Sources */,
 				1A56D6592CD3B856001C3428 /* MenuView.swift in Sources */,
 				1A32A6EB2CED1FFC00BC4CE7 /* CornersView.swift in Sources */,
@@ -482,6 +470,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"BraidSolitaire/Preview Content\"";
+				DEVELOPMENT_TEAM = AWZXGCQSTL;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = BraidSolitaire/Info.plist;
@@ -494,7 +483,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.2;
 				PRODUCT_BUNDLE_IDENTIFIER = xyz.joanna.BraidSolitaire;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -514,6 +503,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"BraidSolitaire/Preview Content\"";
+				DEVELOPMENT_TEAM = AWZXGCQSTL;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = BraidSolitaire/Info.plist;
@@ -526,7 +516,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.2;
 				PRODUCT_BUNDLE_IDENTIFIER = xyz.joanna.BraidSolitaire;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";

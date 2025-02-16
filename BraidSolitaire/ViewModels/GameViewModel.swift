@@ -40,8 +40,8 @@ class GameViewModel: ObservableObject{
             start()
         }
     }
-    // storing game in case app goes inactive
     
+    // storing game in case app goes inactive
     @AppStorage("currentTime")
     private var storedTime: TimeInterval = 0
     @AppStorage("savedMoves")
@@ -99,7 +99,7 @@ class GameViewModel: ObservableObject{
         savedShuffledDeck = nil
         savedRedeals = 3
     }
-    //
+    
 
     
     func fetchResults(){
@@ -159,8 +159,6 @@ class GameViewModel: ObservableObject{
          //   DispatchQueue.main.asyncAfter(deadline: .now() + 4) {
          //   for o in 0...22{
                 DispatchQueue.main.asyncAfter(deadline: .now() + Double()) {
-                // slots.append([Card]())
-                //slots.append([deck2[i]])
                 //adding cards to the Helpers slots
                 for i in slotCode.helpersFirst.rawValue...(slotCode.cornersFirst.rawValue - 1){
                     self.addCards(range: 0...0, list: &self.slots[i], listName: "helpers")
@@ -175,7 +173,6 @@ class GameViewModel: ObservableObject{
                     self.addCards(range: 0...0, list: &self.slots[slotCode.collectionsFirst.rawValue], listName: "collection")
                     self.startingRank = self.slots[slotCode.collectionsFirst.rawValue].first!.rank
                 //adding cards to the deck
-                //     slots[slotCode.closedDeck.rawValue] = shuffledDeck
                     self.addCards(range: 0...self.shuffledDeck.count, list: &self.slots[slotCode.closedDeck.rawValue], listName: "closed deck")
             }
        // }
