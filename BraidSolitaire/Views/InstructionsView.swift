@@ -65,19 +65,33 @@ struct InstructionsView: View {
 
     private var isLastPage: Bool { currentPage == steps.count - 1 }
 
+    /// Keeps the scroll position and the current page in step, both ways.
+    private var scrolledPage: Binding<Int?> {
+        Binding(get: { currentPage },
+                set: { if let page = $0 { currentPage = page } })
+    }
+
     var body: some View {
         VStack(spacing: 8) {
             // The whole page (picture + text) swipes together.
-            TabView(selection: $currentPage) {
-                ForEach(steps) { step in
-                    TutorialPageView(step: step,
-                                     stepNumber: step.id + 1,
-                                     totalSteps: steps.count,
-                                     isVisible: currentPage == step.id)
-                        .tag(step.id)
+            // A paging ScrollView, because a paged TabView ignored Back and Next.
+            ScrollView(.horizontal) {
+                HStack(spacing: 0) {
+                    ForEach(steps) { step in
+                        TutorialPageView(step: step,
+                                         stepNumber: step.id + 1,
+                                         totalSteps: steps.count,
+                                         isVisible: currentPage == step.id)
+                            .containerRelativeFrame(.horizontal)
+                            .frame(maxHeight: .infinity)
+                            .id(step.id)
+                    }
                 }
+                .scrollTargetLayout()
             }
-            .tabViewStyle(.page(indexDisplayMode: .never))
+            .scrollTargetBehavior(.paging)
+            .scrollIndicators(.hidden)
+            .scrollPosition(id: scrolledPage)
 
             HStack {
                 Button {
@@ -266,7 +280,8 @@ struct MiniBoardView: View {
 // MARK: - Example of a pile wrapping from King to Ace
 
 struct SuitSequenceView: View {
-    private let cards = ["HeartFive", "HeartSix", "HeartSeven", "HeartQueen", "HeartKing", "HeartAce", "HeartTwo", "HeartThree", "HeartFour"]
+    // Names must match the asset catalog exactly, including its odd capitals.
+    private let cards = ["HeartFive", "HeartSix", "HeartSeven", "HeartQueen", "HeartKing", "HeartACE", "HeartTwo", "hEARTtHREE", "HeartFour"]
 
     var body: some View {
         VStack(spacing: 10) {
