@@ -7,237 +7,320 @@
 
 import SwiftUI
 import AVKit
-struct DataModel: Identifiable {
-    var id = UUID()
-    var icon: String
-    var title: String
-    var details: String
-    var tag: Int
+
+/// Parts of the game board that a tutorial step can point at.
+enum BoardArea: Hashable {
+    case piles, braid, braidBottom, sides, helpers, deck, buttons
 }
+
+/// What a tutorial page shows above / next to its text.
+enum StepIllustration {
+    case board(highlight: Set<BoardArea>)
+    case sequence
+    case video
+}
+
+struct TutorialStep: Identifiable {
+    let id: Int
+    let title: String
+    let text: String
+    let illustration: StepIllustration
+}
+
 struct InstructionsView: View {
 
-    let cardData = [
-    DataModel(icon: "paintbrush.fill", title: "Solitaire", details: "Collect all cards in ascending order starting rank on left. ", tag: 0),
-    DataModel(icon: "scribble", title: "Sketch", details: "Braid is blocked by column next to it.", tag: 1),
-    DataModel(icon: "scribble", title: "Braid", details: "You can fill helpers from your deck.", tag: 2),
-    DataModel(icon: "scribble", title: "Braid", details: "You have 3 redeals.", tag: 3)]
-    @State var currentPage = 0
-    @State var previousPage = 0
-    @State var width: CGFloat = 16
-    @State var start = false
-    @State var iconAnimation = false
-    @State var navigateToHome = false
-    
-    @State var animationGradient = false
-    @State private var player: AVPlayer? = {
-        if let bundle = Bundle.main.path(forResource: "Braid-Instructions", ofType: "mp4"){
-            return .init(url: URL(filePath: bundle))
-        }
-        return nil
-    }()
-    
-    var body: some View {
-        VStack{
-        VStack{
-            ZStack{
-                if let player {
-                    CustomVideoPlayer(player: player)
-                        .ignoresSafeArea()
-                        .onAppear { 
-                            setupPlayer()
-                            player.play() }
-                        .onDisappear { player.pause() }
-                        .frame(width: UIScreen.main.bounds.width * 0.6, height: UIScreen.main.bounds.height
-                               * 0.62)
-                        .clipShape(RoundedRectangle(cornerRadius: 35))
-                        .tag(0)
-                }
-              
-            }  .frame(width: UIScreen.main.bounds.width * 0.6, height: UIScreen.main.bounds.height
-                      * 0.62)
-            
-            .padding(.top, 4)
-            
-//Text("hkbdkfgbsjkd")
-            // tabview
-            TabView(selection: $currentPage, content: {
-                ForEach(cardData) { items in
-                    Text(items.details)
-                        .font(.system(size: 20, weight: .medium, design: .rounded))
-                        .foregroundStyle(.white)
-                        .tag(items.tag)
-                    
-                }
-            })
-            .tabViewStyle(PageTabViewStyle(indexDisplayMode: .never))
-            .onChange(of: currentPage){oldValue, newValue in
-                handlePageChange(from: oldValue, to: newValue)
-            }
-            //
-            
-            CustomStepsView(currentPage: $currentPage, numberOfCircles: cardData.count, circleSize: circleSize, width: $width)
-            
-        }
-      //  .padding()
-        //   .frame(width: 350, height: 500)
-        .frame(width: UIScreen.main.bounds.width * 0.7, height: UIScreen.main.bounds.height * 0.8)
-        .background(//.gray, in: .rect(cornerRadius: 20))
-            ModalWindowView()
-        )
-    
-        //    .tag(vm.tag)
-    }  .frame(width: UIScreen.main.bounds.width, height: UIScreen.main.bounds.height)
-        .background{
-        BackgroundView()
-    }
-    }
-    
-    func handlePageChange(from oldValue: Int, to newValue: Int){
-        updateWidth(newValue)
-        previousPage = newValue
-    }
-    
-    func updateWidth(_ newPage: Int){
-        withAnimation(.spring(response: 0.5, dampingFraction: 0.5)){
-            if newPage == 0{
-                start = false
-            }
-            if newPage > previousPage{
-                start = true
-                width += 30
-            }else{
-                width -= 30
-            }
-        }
-        
-    }
-    
-    func circleSize(for index: Int, total: Int) -> CGFloat{
-        let minCircleSize: CGFloat = 5
-        if index < total / 2 {
-            return minCircleSize + CGFloat(index)
-        } else {
-            return minCircleSize + CGFloat(total - index - 1)
-        }
-    }
-    private func setupPlayer() {
-          // Initialize your player (use a local or remote video URL)
-          if player == nil {
-              if let url = Bundle.main.url(forResource: "example", withExtension: "mp4") {
-                  player = AVPlayer(url: url)
-              }
-          }
+    @Environment(\.dismiss) private var dismiss
+    @State private var currentPage = 0
 
-          // Add observer to restart playback when it ends
-          NotificationCenter.default.addObserver(
-              forName: .AVPlayerItemDidPlayToEndTime,
-              object: player?.currentItem,
-              queue: .main
-          ) { _ in
-              player?.seek(to: .zero)
-              player?.play()
-          }
-      }
+    private let steps: [TutorialStep] = [
+        TutorialStep(id: 0,
+                     title: "Goal",
+                     text: "Fill all 8 piles on the left. Each pile is one suit with 13 cards.",
+                     illustration: .board(highlight: [.piles])),
+        TutorialStep(id: 1,
+                     title: "Starting card",
+                     text: "The first card on the left sets the starting rank for this game. Every pile starts with that rank, and the faded cards show you which one it is.",
+                     illustration: .board(highlight: [.piles])),
+        TutorialStep(id: 2,
+                     title: "Build up",
+                     text: "Piles go up by one in the same suit. After King comes Ace again.",
+                     illustration: .sequence),
+        TutorialStep(id: 3,
+                     title: "Just tap",
+                     text: "Tap a card and it jumps onto a pile if it fits. You can play the bottom card of the braid, the 4 cards next to it, the 8 cards on the right, and the top card of the deck.",
+                     illustration: .board(highlight: [.braidBottom, .sides, .helpers, .deck])),
+        TutorialStep(id: 4,
+                     title: "Fill the gaps",
+                     text: "A gap next to the braid refills from the braid by itself. Fill gaps on the right by tapping the deck's top card. Once the braid is empty, deck cards can fill gaps next to it too.",
+                     illustration: .board(highlight: [.braid, .sides, .helpers])),
+        TutorialStep(id: 5,
+                     title: "Deck and buttons",
+                     text: "Tap the deck to turn over a card. When it's empty, tap it again to go through it once more. You get 3 redeals, and the counter shows how many are left. The round buttons undo a move, restart this deal, or start a new game.",
+                     illustration: .board(highlight: [.deck, .buttons])),
+        TutorialStep(id: 6,
+                     title: "See it in action",
+                     text: "Here is a short game. Ready? Let's play!",
+                     illustration: .video)
+    ]
+
+    private var isLastPage: Bool { currentPage == steps.count - 1 }
+
+    var body: some View {
+        VStack(spacing: 8) {
+            // The whole page (picture + text) swipes together.
+            TabView(selection: $currentPage) {
+                ForEach(steps) { step in
+                    TutorialPageView(step: step,
+                                     stepNumber: step.id + 1,
+                                     totalSteps: steps.count,
+                                     isVisible: currentPage == step.id)
+                        .tag(step.id)
+                }
+            }
+            .tabViewStyle(.page(indexDisplayMode: .never))
+
+            HStack {
+                Button {
+                    withAnimation { currentPage -= 1 }
+                } label: {
+                    Label("Back", systemImage: "chevron.left")
+                        .labelStyle(.titleAndIcon)
+                        .frame(minWidth: 90)
+                }
+                .opacity(currentPage == 0 ? 0 : 1)
+                .disabled(currentPage == 0)
+
+                Spacer()
+
+                PageDotsView(count: steps.count, current: currentPage)
+
+                Spacer()
+
+                Button {
+                    if isLastPage {
+                        dismiss()
+                    } else {
+                        withAnimation { currentPage += 1 }
+                    }
+                } label: {
+                    HStack(spacing: 4) {
+                        Text(isLastPage ? "Let's play" : "Next")
+                        if !isLastPage { Image(systemName: "chevron.right") }
+                    }
+                    .frame(minWidth: 90)
+                }
+            }
+            .font(.system(size: 17, weight: .semibold, design: .rounded))
+            .foregroundStyle(.white)
+            .buttonStyle(.plain)
+            .padding(.horizontal, 20)
+            .padding(.bottom, 12)
+        }
+        .padding(.top, 8)
+        .frame(width: UIScreen.main.bounds.width * 0.78, height: UIScreen.main.bounds.height * 0.82)
+        .background(ModalWindowView())
+        .frame(width: UIScreen.main.bounds.width, height: UIScreen.main.bounds.height)
+        .background { BackgroundView() }
+    }
+}
+
+// MARK: - One page
+
+struct TutorialPageView: View {
+    let step: TutorialStep
+    let stepNumber: Int
+    let totalSteps: Int
+    let isVisible: Bool
+
+    var body: some View {
+        HStack(spacing: 24) {
+            illustration
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+
+            VStack(alignment: .leading, spacing: 10) {
+                Text("Step \(stepNumber) of \(totalSteps)")
+                    .font(.system(size: 14, weight: .medium, design: .rounded))
+                    .foregroundStyle(.white.opacity(0.7))
+                Text(step.title)
+                    .font(.system(size: 26, weight: .bold, design: .rounded))
+                    .foregroundStyle(.white)
+                Text(step.text)
+                    .font(.system(size: 17, weight: .medium, design: .rounded))
+                    .foregroundStyle(.white)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .padding(.horizontal, 24)
+        .padding(.vertical, 8)
+        // Makes the whole page area grab the swipe, not just the text.
+        .contentShape(Rectangle())
+    }
+
+    @ViewBuilder
+    private var illustration: some View {
+        switch step.illustration {
+        case .board(let highlight):
+            MiniBoardView(highlight: highlight)
+        case .sequence:
+            SuitSequenceView()
+        case .video:
+            TutorialVideoView(isVisible: isVisible)
+        }
+    }
+}
+
+// MARK: - Page dots
+
+struct PageDotsView: View {
+    let count: Int
+    let current: Int
+
+    var body: some View {
+        HStack(spacing: 8) {
+            ForEach(0..<count, id: \.self) { index in
+                Capsule()
+                    .fill(index == current ? Color.white : Color.white.opacity(0.35))
+                    .frame(width: index == current ? 22 : 8, height: 8)
+            }
+        }
+        .animation(.spring(response: 0.4, dampingFraction: 0.7), value: current)
+    }
+}
+
+// MARK: - Simplified game board with highlighted areas
+
+struct MiniBoardView: View {
+    let highlight: Set<BoardArea>
+
+    private let cardW: CGFloat = 18
+    private let cardH: CGFloat = 25
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 10) {
+            // Piles (2 x 4)
+            grid(columns: 2, rows: 4, area: .piles)
+            // Braid
+            braid
+            // 4 cards next to the braid
+            grid(columns: 1, rows: 4, area: .sides)
+            // 8 cards on the right (2 x 4)
+            grid(columns: 2, rows: 4, area: .helpers)
+            // Counter, buttons and deck
+            VStack(spacing: 6) {
+                RoundedRectangle(cornerRadius: 4)
+                    .fill(fill(.deck))
+                    .overlay(Text("3").font(.system(size: 10, weight: .bold)).foregroundStyle(.black))
+                    .frame(width: 22, height: 16)
+                HStack(spacing: 3) {
+                    ForEach(0..<3, id: \.self) { _ in
+                        Circle().fill(fill(.buttons)).frame(width: 9, height: 9)
+                    }
+                }
+                card(.deck)
+                card(.deck)
+            }
+        }
+        .padding(12)
+        .background(RoundedRectangle(cornerRadius: 14).fill(Color.black.opacity(0.35)))
+        .animation(.easeInOut, value: highlight)
+    }
+
+    private var braid: some View {
+        ZStack(alignment: .top) {
+            ForEach(0..<8, id: \.self) { index in
+                let isBottom = index == 7
+                let lit = highlight.contains(.braid) || (isBottom && highlight.contains(.braidBottom))
+                RoundedRectangle(cornerRadius: 3)
+                    .fill(lit ? Color.white : Color.white.opacity(0.2))
+                    .overlay(RoundedRectangle(cornerRadius: 3).stroke(Color.black.opacity(0.3), lineWidth: 0.5))
+                    .frame(width: cardW, height: cardH)
+                    .rotationEffect(.degrees(index % 2 == 0 ? 12 : -12))
+                    .offset(x: index % 2 == 0 ? 4 : -4, y: CGFloat(index) * 10)
+            }
+        }
+        .frame(width: cardW + 14, height: cardH + 75, alignment: .top)
+    }
+
+    private func grid(columns: Int, rows: Int, area: BoardArea) -> some View {
+        VStack(spacing: 4) {
+            ForEach(0..<rows, id: \.self) { _ in
+                HStack(spacing: 4) {
+                    ForEach(0..<columns, id: \.self) { _ in card(area) }
+                }
+            }
+        }
+    }
+
+    private func card(_ area: BoardArea) -> some View {
+        RoundedRectangle(cornerRadius: 3)
+            .fill(fill(area))
+            .frame(width: cardW, height: cardH)
+    }
+
+    private func fill(_ area: BoardArea) -> Color {
+        highlight.contains(area) ? .white : .white.opacity(0.2)
+    }
+}
+
+// MARK: - Example of a pile wrapping from King to Ace
+
+struct SuitSequenceView: View {
+    private let cards = ["HeartFive", "HeartSix", "HeartSeven", "HeartQueen", "HeartKing", "HeartAce", "HeartTwo", "HeartThree", "HeartFour"]
+
+    var body: some View {
+        VStack(spacing: 10) {
+            HStack(spacing: -22) {
+                ForEach(Array(cards.enumerated()), id: \.offset) { _, name in
+                    CardView(image: name)
+                }
+            }
+            Text("5♥ 6♥ 7♥ … Q♥ K♥ A♥ 2♥ 3♥ 4♥")
+                .font(.system(size: 14, weight: .semibold, design: .rounded))
+                .foregroundStyle(.white.opacity(0.85))
+        }
+    }
+}
+
+// MARK: - Looping demo video
+
+struct TutorialVideoView: View {
+    let isVisible: Bool
+
+    @State private var player: AVQueuePlayer?
+    @State private var looper: AVPlayerLooper?
+
+    var body: some View {
+        Group {
+            if let player {
+                CustomVideoPlayer(player: player)
+                    .aspectRatio(16.0 / 9.0, contentMode: .fit)
+                    .clipShape(RoundedRectangle(cornerRadius: 16))
+                    // The video is only a picture; swipes go to the pages.
+                    .allowsHitTesting(false)
+            } else {
+                RoundedRectangle(cornerRadius: 16).fill(Color.black.opacity(0.35))
+            }
+        }
+        .onAppear(perform: setUp)
+        .onChange(of: isVisible) { _, visible in
+            visible ? player?.play() : player?.pause()
+        }
+        .onDisappear { player?.pause() }
+    }
+
+    private func setUp() {
+        if player == nil,
+           let url = Bundle.main.url(forResource: "Braid-Instructions", withExtension: "mp4") {
+            let queuePlayer = AVQueuePlayer()
+            queuePlayer.isMuted = true
+            looper = AVPlayerLooper(player: queuePlayer, templateItem: AVPlayerItem(url: url))
+            player = queuePlayer
+        }
+        if isVisible { player?.play() }
+    }
 }
 
 #Preview {
     InstructionsView()
-}
-struct CustomStepsView: View {
-    @Binding var currentPage: Int
-    let numberOfCircles: Int
-    let circleSize: (Int, Int) -> CGFloat
-    @Binding var width: CGFloat
-    var body: some View {
-        HStack(spacing: 0){
-            ForEach(0..<numberOfCircles, id: \.self){ index in
-                    Circle()
-                    .fill(index <= currentPage ? .white : .black)
-                    .frame(width: circleSize(index, numberOfCircles), height: circleSize(index, numberOfCircles))
-                    .frame(width: 30)
-            }
-        }
-        .background(
-            RoundedRectangle(cornerRadius: 30)
-                .frame(width: width + 5, height: 20)
-                .offset(x: 4)
-                .foregroundStyle(Color("BraidGreen")), alignment: .leading
-        )
-        .padding(.bottom, 10)
-    }
-}
-
-
-struct BackButton: View {
-    @Binding var show: Bool
-    var back: () -> Void
-    var body: some View{
-        Button(action: {back()}, label: {
-            
-            Image(systemName: "chevron.left")
-                .font(.title2)
-                .frame(width: show ? 60 : 0, height: 55)
-                .background(.thinMaterial, in: Circle())
-        })
-        .tint(.primary)
-    }
-}
-
-struct ContinueButton: View {
-    @Binding var isLastPage: Bool
-    var start: () -> Void
-    var body: some View{
-        Text(isLastPage ? "Finish" : "Continue")
-            .font(.title2)
-            .foregroundStyle(.white)
-            .frame(maxWidth: .infinity)
-            .frame(height: 55)
-            .background(.blue, in: Capsule())
-            .onTapGesture {
-                start()
-            }
-    }
-}
-//struct CustomSteps: View {
-//    @Binding var isLastPage: Bool
-//    @Binding var start: Bool
-//    var goBack: () -> Void
-//    var next: () -> Void
-//    var body: some View {
-//        HStack(spacing: start ? 10 : 0){
-//            BackButton(show: $start, back: {goBack()})
-//            ContinueButton(isLastPage: $isLastPage, start: { next()})
-//        }
-//        .clipShape(Capsule())
-//        .padding(.horizontal, 5)
-//
-//
-//    }
-//}
-struct CustomStepsCardView: View {
-    var vm: DataModel
-    var body: some View {
-        VStack{
-            ZStack{
-                Circle().trim(from: 0, to: 0.95)
-                    .stroke(style: StrokeStyle(lineWidth: 4, lineCap: .round, lineJoin: .round))
-                    .frame(width: 120, height: 120)
-                    .rotationEffect(.degrees(-20))
-                Image(systemName: vm.icon)
-                    .font(.system(size: 70))
-            }
-            Text(vm.title).font(.title.bold())
-            Text(vm.details)
-                .multilineTextAlignment(.center)
-                .foregroundStyle(.white)
-                .padding(.top)
-        }
-        .padding()
-     //   .frame(width: 350, height: 500)
-        .frame(width: UIScreen.main.bounds.width * 0.8, height: UIScreen.main.bounds.height * 0.7)
-        .background(//.gray, in: .rect(cornerRadius: 20))
-     ModalWindowView()
-        )
-        .tag(vm.tag)
-    }
 }
